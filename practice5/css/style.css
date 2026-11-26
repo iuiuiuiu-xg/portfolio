@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f2ec;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    border: 1px solid #e0d9cc;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 5px;
+    color: #4a3f2f;
+}
+
+h2 {
+    text-align: center;
+    font-size: 15px;
+    font-weight: normal;
+    color: #8a7d6a;
+    margin-bottom: 20px;
+}
+
+.card-one,
+.card-two,
+.card-three,
+.card-four,
+.card-five {
+    background: #faf7f2;
+    border: 1px solid #e0d9cc;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.card-one-text,
+.card-two-text,
+.card-three-text,
+.card-four-text,
+.card-five-text {
+    font-size: 13px;
+    color: #6b5f4d;
+    margin: 6px 0 3px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #d4cbb8;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #c4a77d;
+}
+
+.btn-crad {
+    text-align: center;
+    margin: 18px 0;
+}
+
+button {
+    padding: 9px 22px;
+    border: 1px solid #c4a77d;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+button[type="submit"] {
+    background: rgb(236, 216, 179);
+    color: #4a3f2f;
+}
+
+button[type="submit"]:hover {
+    background: #e6d0a8;
+}
+
+button[type="button"] {
+    background: #fff;
+    color: #6b5f4d;
+}
+
+button[type="button"]:hover {
+    background: #f5f2ec;
+}
+
+.canvas-card {
+    text-align: center;
+    margin-top: 15px;
+}
+
+canvas {
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #e0d9cc;
+    border-radius: 8px;
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Игра "Выживание"</title>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+    <div class="container">
+      <div id="gameSelectionScreen">
+        <h1>Выберите карту</h1>
+        <div class="btn-flex">
+          <div class="map-card" onclick="selectMap('Лес', 'les.jpg')">
+            <img src="les.jpg" alt="Лес"/>
+            <p>Лес</p>
+          </div>
+          <div class="map-card" onclick="selectMap('Пустыня', 'pus.jpg')">
+            <img src="pus.jpg" alt="Пустыня"/>
+            <p>Пустыня</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="inputScreen" style="display: none">
+        <h1>Введите ваше имя</h1>
+        <div class="btn-flex">
+          <input type="text" id="playerName" placeholder="Ваше имя" maxlength="20"/>
+          <button class="gamebtn" onclick="startGame()">Начать игру</button>
+        </div>
+        <img id="mapImage" src="" alt="Выбранная карта"/>
+      </div>
+
+      <div id="gameScreen">
+        <div id="hud">
+          <span>Имя: <b id="playerDisplay"></b></span>
+          <span>Текущее время: <b id="currentTime"></b></span>
+          <span>Время с начала игры: <b id="elapsedTime">00:00</b></span>
+          <span>Жизни: <b id="livesCounter">5</b></span>
+          <span id="zoneStatus">Зона: вне укрытия</span>
+        </div>
+        <div id="gameContainer">
+          <div id="finish">ФИНИШ</div>
+          <div id="player"></div>
+        </div>
+        <p style="text-align: center; margin-top: 8px">
+          Дойдите до финиша внизу. В зелёных зонах монстры не отнимают жизни.
+        </p>
+      </div>
+
+      <div id="resultScreen">
+        <h1 id="resultTitle">Игра окончена</h1>
+        <p>Игрок: <b id="resName"></b></p>
+        <p>Время, которое вы продержались: <b id="resTime"></b></p>
+        <p>Столкновений с монстрами: <b id="resMonsters"></b></p>
+        <p>Попаданий в безопасные зоны: <b id="resTraps"></b></p>
+        <p>Осталось жизней: <b id="resLives"></b></p>
+        <div class="btn-flex">
+          <button class="restartbtn" onclick="restartGame()">
+            Играть сначала
+          </button>
+        </div>
+      </div>
+    </div>
+    <script src="js.js"></script>
+  </body>
+</html>

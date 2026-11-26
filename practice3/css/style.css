@@ -1,0 +1,184 @@
+body {
+    background-color: rgb(168, 138, 98);
+    font-family: 'Courier New', Courier, monospace;
+}
+
+button {
+    font-family: 'Courier New', Courier, monospace;
+    width: 100px;
+    height: 30px;
+    align-items: center;
+    border-radius: 5px;
+    border: none;
+    background-color: rgb(168, 138, 98);
+    font-weight: 800;
+    font-size: 16px;
+}
+
+p { 
+    font-weight: 600; 
+}
+
+h1 { 
+    text-align: center; 
+}
+
+.btn-flex {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.gamebtn {
+    width: 150px; 
+}
+
+.restartbtn { 
+    width: 150px; 
+}
+
+button:hover { 
+    background-color: rgb(128, 104, 73); 
+}
+
+input {
+    border: none;
+    background-color: rgb(184, 159, 126);
+    width: 200px;
+    height: 30px;
+    border-radius: 5px;
+    padding-left: 5px;
+}
+
+input::placeholder { 
+    color: rgb(90, 73, 51); 
+}
+
+#gameScreen { 
+    display: none; 
+}
+
+#mapImage {
+    display: none;
+    width: 300px;
+    height: auto;
+    padding-top: 15px;
+}
+
+#resultScreen { 
+    display: none; 
+}
+
+.container {
+    border-radius: 20px;
+    background-color: rgb(238, 205, 161);
+    width: 1000px;
+    height: 800px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.map-card {
+    cursor: pointer;
+    border: 3px solid transparent;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.2s;
+    background: rgb(184, 159, 126);
+    text-align: center;
+    width: 200px;
+}
+
+.map-card:hover { 
+    border-color: rgb(128, 104, 73); 
+    transform: scale(1.03); 
+}
+
+.map-card img { 
+    width: 200px; 
+    height: 130px; 
+    object-fit: cover; 
+    display: block; 
+}
+
+.map-card p { 
+    margin: 8px 0; 
+}
+
+#hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+    background: rgb(184, 159, 126);
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+#hud span { 
+    white-space: nowrap; 
+}
+
+#gameContainer {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    border: 2px solid rgb(90, 73, 51);
+    background: rgb(184, 159, 126) center/cover no-repeat;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+#player {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: blue;
+    border-radius: 50%;
+    z-index: 5;
+}
+
+#finish {
+    position: absolute;
+    width: 100px;
+    height: 34px;
+    left: 150px;
+    bottom: 0;
+    background: aqua;
+    border: none;
+    border-radius: 6px 6px 0 0;
+    z-index: 4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: black;
+}
+
+.monster {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+}
+
+.trap {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: blue;
+    opacity: 0.5;
+    border-radius: 5px;
+    z-index: 2;
+}
+
+#zoneStatus { 
+    font-weight: 800; 
+}

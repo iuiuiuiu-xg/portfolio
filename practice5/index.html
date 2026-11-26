@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическая №5</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+    <h1>Закупка товаров</h1>
+    <h2>Введите данные продуктов:</h1>
+    <form name="forma1" id="form">
+        <div class="card-one">
+            <div class="card-one-text">
+                Наименование продукта 1:
+            </div>
+            <input type="text" name="t1" id="n1" maxlength="50" value="">
+            <div class="card-one-text">
+                Цена:
+            </div>
+            <input type="number" name="t1" id="p1" size="20" maxlength="50" value="">
+            <div class="card-one-text">
+                Количество:
+            </div>
+            <input type="number" name="t1" id="c1" size="20" maxlength="50" value="">
+        </div>
+        <div class="card-two">
+            <div class="card-two-text">
+                Наименование продукта 2:
+            </div>
+            <input type="text" name="t1" id="n2" size="20" maxlength="50" value="">
+            <div class="card-two-text">
+                Цена:
+            </div>
+            <input type="number" name="t1" id="p2" size="20" maxlength="50" value="">
+            <div class="card-two-text">
+                Количество:
+            </div>
+            <input type="number" name="t1" id="c2" size="20" maxlength="50" value="">
+        </div>
+        <div class="card-three">
+            <div class="card-three-text">
+                Наименование продукта 3:
+            </div>
+            <input type="text" name="t1" id="n3" size="20" maxlength="50" value="">
+            <div class="card-three-text">
+                Цена:
+            </div>
+            <input type="number" name="t1" id="p3" size="20" maxlength="50" value="">
+            <div class="card-three-text">
+                Количество:
+            </div>
+            <input type="number" name="t1" id="c3" size="20" maxlength="50" value="">
+        </div>
+        <div class="card-four">
+            <div class="card-four-text">
+                Наименование продукта 4:
+            </div>
+            <input type="text" name="t1" id="n4" size="20" maxlength="50" value="">
+            <div class="card-four-text">
+                Цена:
+            </div>
+            <input type="number" name="t1" id="p4" size="20" maxlength="50" value="">
+            <div class="card-four-text">
+                Количество:
+            </div>
+            <input type="number" name="t1" id="c4" size="20" maxlength="50" value="">
+        </div>
+        <div class="card-five">
+            <div class="card-five-text">
+                Наименование продукта 5:
+            </div>
+            <input type="text" name="t1" id="n5" size="20" maxlength="50" value="">
+            <div class="card-five-text">
+                Цена:
+            </div>
+            <input type="number" name="t1" id="p5" size="20" maxlength="50" value="">
+            <div class="card-five-text">
+                Количество:
+            </div>
+            <input type="number" name="t1" id="c5" size="20" maxlength="50" value="">
+        </div>
+        <div class="btn-crad">
+            <button type="submit">Построить диаграмму</button>
+            <button type="button" onclick="clearAll()">Очистить</button>
+        </div>
+
+    </form>
+    <div class="canvas-card">
+        <canvas id="canvas" width="800" height="450"></canvas>
+    </div>
+</div>
+<script>
+    document.getElementById("form").onsubmit = function(event) {
+        event.preventDefault();
+
+        let ctx = document.getElementById("canvas").getContext("2d");
+
+        ctx.clearRect(0, 0, 800, 450);
+
+        let names = ["", "", "", "", ""];
+        let sums = [0, 0, 0, 0, 0];
+        let max = 0;
+
+        for (let i = 0; i < 5; i++) {
+            let name = document.getElementById("n" + (i + 1)).value;
+            let price = Number(document.getElementById("p" + (i + 1)).value);
+            let count = Number(document.getElementById("c" + (i + 1)).value);
+
+            let sum = price * count;
+
+            names[i] = name;
+            sums[i] = sum;
+
+            if (sum > max) {
+                max = sum;
+            }
+        }
+
+
+        ctx.beginPath();
+        ctx.moveTo(50, 20);
+        ctx.lineTo(50, 390);
+        ctx.lineTo(780, 390);
+        ctx.stroke();
+
+
+        for (let i = 0; i < 5; i++) {
+            let height;
+            if (max > 0) {
+                height = sums[i] / max * 300;
+            } else {
+                height = 0;
+            }
+
+            let x = 80 + i * 140;
+            let y = 390 - height;
+
+            ctx.fillStyle = "rgb(236, 216, 179)";
+            ctx.fillRect(x, y, 80, height);
+
+            ctx.fillStyle = "black";
+
+            ctx.fillText(names[i], x - 10, 410);
+            ctx.fillText(sums[i] + " руб.", x, y - 10);
+        }
+    };
+
+    function clearAll() {
+        document.getElementById("form").reset();
+
+        let canvas = document.getElementById("canvas");
+        let ctx = canvas.getContext("2d");
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+</script>
+</body>
+</html>

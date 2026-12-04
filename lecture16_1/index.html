@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лекция 16</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section>
+        <h2>Задание 1</h2>
+        <canvas id="canvas" style="border: 2px solid black;" width="280" height="280"></canvas>
+    </section>
+    <button onclick="createImage();">Вывести</button>
+    <section>
+        <h2>Задание 2</h2>
+        <canvas id="my_canvas" style="border: 2px solid black;" width="280" height="280">Ваш браузер не поддерживает Canvas!</canvas>
+    </section>
+    <section>
+        <h2>Задание 3</h2>
+        <canvas id="ris1" style="border: 2px solid black;" width="280" height="280">Пример</canvas>
+    </section>
+    <button onclick="createImage2();">Вывести</button>
+    <section>
+        <h2>Задание 4</h2>
+        <canvas id="ris2" style="border: 2px solid black;" width="280" height="280">Пример</canvas>
+    </section>
+    <button onclick="createImage3();">Вывести</button>
+    <section>
+        <h2>Задание 5</h2>
+        <canvas id="ris3" style="border: 2px solid black;" width="280" height="280">Пример</canvas>
+    </section>
+    <button onclick="createImage4();">Вывести</button>
+    <section>
+        <h2>Задание 6</h2>
+        <canvas id="ris4" style="border: 2px solid black;" width="280" height="280">Пример</canvas>
+    </section>
+    <button onclick="createImage5();">Вывести</button>
+    <section>
+        <h2>Задание 7</h2>
+        <canvas id="ris5" style="border: 2px solid black;" width="280" height="280"width="480" height="320">Пример</canvas>
+    </section>
+    <button onclick="createImage6();">Вывести</button>
+</body>
+<script>
+    var canvas = document.getElementById('my_canvas');
+    if (canvas.getContext) {
+        var context = canvas.getContext('2d');
+    }
+    else {
+        alert('Ваш браузер не поддерживает Canvas!');
+    }
+
+    function createImage() {
+        var canvas = document.getElementById('canvas');
+        var context = canvas.getContext('2d');
+        context.strokeStyle = 'red';
+        context.strokeRect(20, 20, 50, 50);
+        context.fillStyle = 'blue';
+        context.fillRect(80, 80, 50, 50);
+        context.clearRect(50, 50, 50, 50);
+    }
+
+    function createImage2() {
+        var canvas = document.getElementById('ris1');
+        var context = canvas.getContext('2d');
+        context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function createImage3() {
+        var canvas = document.getElementById('ris2');
+        var context = canvas.getContext('2d');
+        context.beginPath();
+        context.moveTo(0, 100);
+        context.lineTo(100, 0);
+        context.lineTo(200, 100);
+        context.lineTo(150, 200);
+        context.lineTo(50, 200);
+        context.lineTo(0, 100);
+        context.stroke();
+    }
+
+    function createImage4() {
+        var canvas = document.getElementById('ris3');
+        var context = canvas.getContext('2d');
+        context.beginPath();
+        context.arc(100, 100, 75, 1.2*Math.PI, 1.8*Math.PI, false);
+        context.lineWidth = 5;
+        context.strokeStyle = 'black';
+        context.stroke();
+    }
+
+    function createImage5() {
+        var canvas = document.getElementById('ris4');
+        var context = canvas.getContext('2d');
+        context.beginPath();
+        context.moveTo(10, 15);
+        context.bezierCurveTo(75, 55, 175, 20, 250, 15);
+        context.moveTo(10, 15)
+        context.quadraticCurveTo(100, 100, 250, 15);
+        context.stroke();
+    }
+
+    function createImage6() {
+        var canvas = document.getElementById('ris5');
+        var context = canvas.getContext('2d');
+        context.beginPath();
+        context.lineWidth = 10;
+        context.lineCap = 'butt';
+        context.moveTo(20, 20);
+        context.lineTo(180, 20);
+        context.stroke();
+        context.beginPath();
+        context.lineCap = 'round';
+        context.moveTo(20, 40);
+        context.lineTo(180, 40);
+        context.stroke();
+        context.beginPath();
+        context.lineCap = 'square';
+        context.moveTo(20, 60);
+        context.lineTo(180, 60);
+        context.stroke();
+    }
+</script>
+</html>
